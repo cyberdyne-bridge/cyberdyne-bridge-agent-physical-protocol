@@ -369,3 +369,38 @@ html[data-accent="mybj"] .card-accent .card-num { color: var(--accent); }
   .mybj-hero h1 span, .mybj-sig { color: #a34a00 !important; }
   .mybj-lede, .mybj-tags span { color: #333 !important; }
 }
+
+/* SEO / breadcrumb / keywords */
+.mybj-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+  margin: 0 0 .8rem;
+  color: #8e96a3;
+  font-family: var(--mono);
+  font-size: .62rem;
+  letter-spacing: .03em;
+  line-height: 1.7;
+}
+.mybj-breadcrumb a { color: #c7ced6; }
+.mybj-breadcrumb a:hover { color: #ffb27a; }
+.mybj-breadcrumb span[aria-hidden="true"] { color: #5f6874; }
+.mybj-breadcrumb [aria-current="page"] { color: #ffb27a; }
+.mybj-keywords {
+  margin: 1rem 0 0;
+  padding: .75rem .9rem;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: .66rem;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.mybj-keywords span {
+  display: inline-block;
+  margin-right: .65rem;
+  color: var(--accent);
+  letter-spacing: .06em;
+}

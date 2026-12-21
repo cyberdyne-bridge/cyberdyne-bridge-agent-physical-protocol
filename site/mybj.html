@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>命运扳机客户端侧排查与沟通记录 · Field Note · CPNC</title>
   <meta name="description" content="《命运扳机》客户端侧 12.09–12.21 阶段性排查与沟通记录：大厅 GPUCrash 复现、2.1.2.1 / 2.1.3.1 更新核对、驱动 A/B、12/21 zako 误封说明与质询。非官方；已脱敏，含免责声明、法律条款与更新时间戳。">
+  <meta name="keywords" content="命运扳机, Fate Trigger, 客户端侧排查, 大厅 GPUCrash, GPU Hang, Event 153, Aftermath, nvdbg, compute_01, NVIDIA Internal, 2.1.2.1, 2.1.3.1, zako, 误封, 驱动 A/B, 客户端侧记录, BZYS17Mintstar">
+  <meta name="author" content="BZYS17Mintstar">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <meta name="googlebot" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <link rel="author" href="https://github.com/6750432">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://www.cyberdyne-bridge.com/sitemap.xml">
   <meta name="theme-color" content="#070a0f">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -16,9 +22,25 @@
   <meta property="og:image:width" content="2560">
   <meta property="og:image:height" content="1440">
   <meta property="og:image:alt" content="《命运扳机》客户端侧排查与沟通记录时间线信息图（黑、白、橙配色）">
-  <meta property="og:updated_time" content="2026-12-21T23:52:00+08:00">
+  <meta property="og:updated_time" content="2026-12-22T00:02:00+08:00">
+  <meta property="og:site_name" content="cyberdyne-bridge.com">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="article:published_time" content="2026-12-21T23:52:00+08:00">
+  <meta property="article:modified_time" content="2026-12-22T00:02:00+08:00">
+  <meta property="article:section" content="客户端侧记录">
+  <meta property="article:author" content="BZYS17Mintstar">
+  <meta property="article:tag" content="命运扳机">
+  <meta property="article:tag" content="Fate Trigger">
+  <meta property="article:tag" content="大厅 GPUCrash">
+  <meta property="article:tag" content="GPU Hang">
+  <meta property="article:tag" content="compute_01">
+  <meta property="article:tag" content="2.1.3.1">
+  <meta property="article:tag" content="zako 误封">
+  <meta name="twitter:title" content="命运扳机客户端侧排查与沟通记录 · Field Note · CPNC">
+  <meta name="twitter:description" content="12.09–12.21 客户端侧阶段性记录：大厅 GPUCrash、更新核对、驱动 A/B、12/21 zako 误封说明与质询。非官方 · 已脱敏 · 含法律条款与免责声明。">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://www.cyberdyne-bridge.com/assets/mybj-client-record-20261221-2560.jpg">
+  <meta name="twitter:image:alt" content="《命运扳机》客户端侧排查与沟通记录时间线信息图（黑白橙配色）">
   <link rel="canonical" href="https://www.cyberdyne-bridge.com/mybj.html">
   <link rel="alternate" hreflang="zh-CN" href="https://www.cyberdyne-bridge.com/mybj.html">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
@@ -27,6 +49,64 @@
   <link rel="stylesheet" href="./theme.css">
   <link rel="stylesheet" href="./style-mybj.css">
   <script src="./theme.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://www.cyberdyne-bridge.com/#website",
+        "url": "https://www.cyberdyne-bridge.com/",
+        "name": "cyberdyne-bridge.com",
+        "inLanguage": "zh-CN"
+      },
+      {
+        "@type": "Article",
+        "@id": "https://www.cyberdyne-bridge.com/mybj.html#article",
+        "isPartOf": { "@id": "https://www.cyberdyne-bridge.com/#website" },
+        "headline": "《命运扳机》客户端侧排查与沟通记录（12.09–12.21，阶段性）",
+        "description": "《命运扳机》客户端侧 12.09–12.21 阶段性排查与沟通记录：大厅 GPUCrash 复现、2.1.2.1 / 2.1.3.1 更新核对、驱动 A/B、12/21 zako 误封说明与质询。非官方；已脱敏，含免责声明、法律条款与更新时间戳。",
+        "inLanguage": "zh-CN",
+        "datePublished": "2026-12-21T23:52:00+08:00",
+        "dateModified": "2026-12-22T00:02:00+08:00",
+        "author": { "@type": "Person", "name": "BZYS17Mintstar", "url": "https://github.com/6750432" },
+        "publisher": { "@type": "Person", "name": "BZYS17Mintstar", "url": "https://github.com/6750432" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.cyberdyne-bridge.com/mybj.html" },
+        "image": [
+          { "@type": "ImageObject", "url": "https://www.cyberdyne-bridge.com/assets/mybj-client-record-20261221-2560.jpg", "width": 2560, "height": 1440, "caption": "《命运扳机》客户端侧排查与沟通记录时间线信息图（黑白橙配色）" },
+          { "@type": "ImageObject", "url": "https://www.cyberdyne-bridge.com/assets/mybj-client-record-20261221.png", "width": 3840, "height": 2160, "caption": "《命运扳机》客户端侧排查与沟通记录时间线信息图 4K 原图" }
+        ],
+        "keywords": ["命运扳机", "Fate Trigger", "客户端侧排查", "大厅 GPUCrash", "GPU Hang", "Event 153", "Aftermath", "nvdbg", "compute_01", "NVIDIA Internal", "2.1.2.1", "2.1.3.1", "zako", "误封", "驱动 A/B", "客户端侧记录"],
+        "articleSection": "客户端侧记录",
+        "about": [
+          { "@type": "Thing", "name": "命运扳机（Fate Trigger）大厅 GPUCrash" },
+          { "@type": "Thing", "name": "客户端侧排查与沟通记录" }
+        ],
+        "license": "https://www.cyberdyne-bridge.com/mybj.html#legal",
+        "copyrightHolder": { "@type": "Person", "name": "BZYS17Mintstar", "url": "https://github.com/6750432" },
+        "copyrightYear": 2026,
+        "creditText": "BZYS17Mintstar"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://www.cyberdyne-bridge.com/zh.html" },
+          { "@type": "ListItem", "position": 2, "name": "其他研究", "item": "https://www.cyberdyne-bridge.com/research.html" },
+          { "@type": "ListItem", "position": 3, "name": "命运扳机客户端侧排查与沟通记录", "item": "https://www.cyberdyne-bridge.com/mybj.html" }
+        ]
+      },
+      {
+        "@type": "DigitalDocument",
+        "name": "《命运扳机》客户端侧排查与沟通记录（12.09–12.21）纯文本",
+        "url": "https://www.cyberdyne-bridge.com/assets/mybj-client-record-20261221.txt",
+        "encodingFormat": "text/plain",
+        "inLanguage": "zh-CN",
+        "dateModified": "2026-12-22T00:02:00+08:00",
+        "author": { "@type": "Person", "name": "BZYS17Mintstar", "url": "https://github.com/6750432" }
+      }
+    ]
+  }
+  </script>
 </head>
 <body class="mybj-page">
   <a class="skip-link" href="#main">跳到正文</a>
@@ -50,6 +130,9 @@
     <section class="mybj-hero">
       <div class="mybj-hero-inner">
         <div class="mybj-hero-copy">
+          <nav class="mybj-breadcrumb" aria-label="面包屑导航">
+            <a href="./zh.html">首页</a><span aria-hidden="true">/</span><a href="./research.html">其他研究</a><span aria-hidden="true">/</span><span aria-current="page">客户端侧排查与沟通记录</span>
+          </nav>
           <p class="kicker">FIELD NOTE / CLIENT-SIDE RECORD / 2026-12-21</p>
           <div class="mybj-tags">
             <span>脱敏公开版</span>
@@ -71,7 +154,7 @@
 
         <aside class="mybj-hero-panel" aria-label="记录元数据">
           <div class="mybj-panel-row"><span>RECORD</span><strong>mybj-client-side-20261221</strong></div>
-          <div class="mybj-panel-row"><span>UPDATED</span><strong><time datetime="2026-12-21T23:52:00+08:00">2026-12-21 23:52（UTC+8）</time></strong></div>
+          <div class="mybj-panel-row"><span>UPDATED</span><strong><time datetime="2026-12-22T00:02:00+08:00">2026-12-22 00:02（UTC+8）</time></strong></div>
           <div class="mybj-panel-row"><span>STATUS</span><strong class="is-warn">阶段性记录 · 非全部问题</strong></div>
           <div class="mybj-panel-row"><span>INQUIRY</span><strong class="is-red">已通过官方渠道进行质询，暂未收到回复</strong></div>
           <div class="mybj-panel-row"><span>SCOPE</span><strong>大厅 GPUCrash · 版本更新核对 · 驱动 A/B · zako 误封说明</strong></div>
@@ -184,7 +267,7 @@
         </li>
       </ul>
 
-      <p class="mybj-status-note"><strong>已通过官方渠道进行质询，暂未收到回复。</strong> 截至页面更新时间 2026-12-21 23:52（UTC+8）；记录截点为 2026-12-21 23:11（UTC+8）。</p>
+      <p class="mybj-status-note"><strong>已通过官方渠道进行质询，暂未收到回复。</strong> 截至页面更新时间 2026-12-22 00:02（UTC+8）；记录截点为 2026-12-21 23:11（UTC+8）。</p>
       <p class="mybj-open-meta">NOTE / 本列表为节选，非全部问题；官方后续公开回复如出现，将更新本页并保留更新时间戳。</p>
     </section>
 
@@ -212,7 +295,7 @@
         </article>
         <article class="mybj-legal-card">
           <h3><span>04 / COPYRIGHT</span>版权与版本</h3>
-          <p>Copyright (c) 2026 BZYS17Mintstar (6750432). 本页为阶段性记录，不是全部问题清单；引用请注明来源并保留完整内容。更新时间：<time datetime="2026-12-21T23:52:00+08:00">2026-12-21 23:52（UTC+8）</time>。</p>
+          <p>Copyright (c) 2026 BZYS17Mintstar (6750432). 本页为阶段性记录，不是全部问题清单；引用请注明来源并保留完整内容。更新时间：<time datetime="2026-12-22T00:02:00+08:00">2026-12-22 00:02（UTC+8）</time>。</p>
         </article>
       </div>
 
@@ -225,7 +308,9 @@
         <a href="./research.html">其他研究 / 记录 <span aria-hidden="true">↗</span></a>
       </div>
 
-      <p class="mybj-note">本页为个人客户端侧记录，不是官方页面，也不构成法律意见；站点通用条款见 <a href="./legal.html">法律 / Legal</a>。更新时间戳：<span class="mybj-updated">2026-12-21 23:52（UTC+8）</span> · 记录截点：2026-12-21 23:11（UTC+8）。</p>
+      <p class="mybj-keywords"><span>KEYWORDS / 关键词</span>命运扳机 · Fate Trigger · 客户端侧排查 · 大厅 GPUCrash · GPU Hang · Event 153 · Aftermath · .nvdbg · compute_01 · NVIDIA Internal · 2.1.2.1 · 2.1.3.1 · zako · 误封 · 驱动 A/B · 客户端侧记录</p>
+
+      <p class="mybj-note">本页为个人客户端侧记录，不是官方页面，也不构成法律意见；站点通用条款见 <a href="./legal.html">法律 / Legal</a>。更新时间戳：<span class="mybj-updated">2026-12-22 00:02（UTC+8）</span> · 记录截点：2026-12-21 23:11（UTC+8）。</p>
     </section>
   </main>
 
