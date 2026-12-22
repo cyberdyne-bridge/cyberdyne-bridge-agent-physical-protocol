@@ -404,3 +404,66 @@ html[data-accent="mybj"] .card-accent .card-num { color: var(--accent); }
   color: var(--accent);
   letter-spacing: .06em;
 }
+
+
+/* ── zako profile subpage entry (draft) ─────────────── */
+.mybj-zako-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(440px 220px at 100% 0%, var(--accent-soft), transparent 70%),
+    var(--bg-soft);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.mybj-zako-card-copy { flex: 1 1 460px; min-width: 0; }
+.mybj-zako-card-kicker {
+  display: inline-block;
+  margin-bottom: .45rem;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: .66rem;
+  letter-spacing: .08em;
+}
+.mybj-zako-card h3 {
+  margin: 0 0 .45rem;
+  color: var(--text);
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  letter-spacing: -.02em;
+}
+.mybj-zako-card p {
+  margin: 0 0 .8rem;
+  color: var(--muted);
+  font-size: .86rem;
+  line-height: 1.8;
+}
+.mybj-zako-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+.mybj-zako-tags span {
+  display: inline-flex;
+  align-items: center;
+  padding: .18rem .5rem;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: .62rem;
+  letter-spacing: .02em;
+}
+.mybj-zako-open { white-space: nowrap; }
+@media (max-width: 640px) {
+  .mybj-zako-card { padding: 1.05rem 1rem; }
+  .mybj-zako-open { width: 100%; justify-content: center; }
+}
+
+
+.mybj-zako-contact {
+  margin: .65rem 0 0 !important;
+  color: var(--dim) !important;
+  font-family: var(--mono);
+  font-size: .68rem !important;
+  line-height: 1.7 !important;
+}
+.mybj-zako-contact a { color: var(--accent); }
