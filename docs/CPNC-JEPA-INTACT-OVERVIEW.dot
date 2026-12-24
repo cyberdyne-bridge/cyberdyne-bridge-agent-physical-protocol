@@ -1,0 +1,104 @@
+digraph CPNC_JEPA {
+  graph [
+    rankdir=TB,
+    bgcolor="#F8FAFC",
+    pad="0.35",
+    nodesep="0.35",
+    ranksep="0.55",
+    fontname="Noto Sans CJK SC",
+    fontsize="22",
+    labelloc="t",
+    label=<<b>CPNC × 孙俊涵 JEPA：表示层、动作层、权威层</b><br/><font point-size="13" color="#64748B">SADL 防塌缩 · INTACT 意图到动作 · CPNC 用独立事实验收</font>>,
+    compound=true
+  ];
+  node [
+    shape=box,
+    style="rounded,filled",
+    fontname="Noto Sans CJK SC",
+    fontsize="14",
+    color="#94A3B8",
+    fillcolor="#FFFFFF",
+    penwidth="1.3",
+    margin="0.14,0.08"
+  ];
+  edge [
+    fontname="Noto Sans CJK SC",
+    fontsize="11",
+    color="#475569",
+    arrowsize="0.7",
+    penwidth="1.2"
+  ];
+
+  subgraph cluster_jepa {
+    label=<<b>① JEPA 层：表示与意图</b><br/><font point-size="12" color="#1D4ED8">SADL 让 encoder 不塌；INTACT 直接学「目标差异 → 动作」</font>>;
+    color="#93C5FD";
+    style="rounded,filled";
+    fillcolor="#EFF6FF";
+    margin="18";
+    labelloc="t";
+
+    obs [label="观测 o_t\n（图像 / 状态）", fillcolor="#F8FAFC"];
+    enc [label="Encoder E\nz_t = E(o_t)", fillcolor="#DBEAFE"];
+    sadl [label="SADL\nH supply vs Z demand\n训练时约束 encoder\n不增参数 / 不改结构", fillcolor="#BFDBFE", shape=note];
+    zt [label="latent z_t", shape=ellipse, fillcolor="#93C5FD"];
+    goal [label="目标 latent z_g\n（未来目标）", shape=ellipse, fillcolor="#FDE68A"];
+    intent [label="运动意图 m\nm_local = z_{t+1} − z_t\nm_goal = sg(z_g) − z_t", fillcolor="#FEF3C7"];
+    intact [label="INTACT predictor G\n同一输入语法：\n[z_t, m, z_t⊙m, a_{t−1}] → a_t", fillcolor="#DDD6FE"];
+    action [label="动作 a_t", shape=ellipse, fillcolor="#E9D5FF"];
+
+    obs -> enc -> zt;
+    enc -> sadl [style=dashed, color="#2563EB", label="训练约束"];
+    zt -> intent;
+    goal -> intent;
+    intent -> intact;
+    zt -> intact;
+    intact -> action;
+  }
+
+  subgraph cluster_cpnc {
+    label=<<b>② CPNC 层：权威与证据</b><br/><font point-size="12" color="#047857">Agent 只能提议；Kernel 管权限；设备/服务端事实才能验收</font>>;
+    color="#6EE7B7";
+    style="rounded,filled";
+    fillcolor="#ECFDF5";
+    margin="18";
+    labelloc="t";
+
+    agent [label="Agent 大脑\nJEPA / INTACT / LLM / 规则", fillcolor="#A7F3D0"];
+    cbapu [label="CBAP-U\n动作 / 意图请求", fillcolor="#D1FAE5"];
+    kernel [label="CPNC Kernel\ncapability · lease · fencing\napproval · estop · audit", fillcolor="#FDE68A"];
+    cbapd [label="CBAP-D\n设备动作 / 状态", fillcolor="#D1FAE5"];
+    env [label="Device / Sim Env\nReacher · TwoRoom · Minecraft", fillcolor="#BBF7D0"];
+    facts [label="独立事实 f\nserver state · inventory · goal", fillcolor="#FBCFE8"];
+    accept [label="验收谓词 Acc(T, f)\n只看独立事实\n不看 result.ok 或 latent", fillcolor="#F9A8D4"];
+    audit [label="Audit\nappend-only hash chain", fillcolor="#E5E7EB", shape=note];
+    estop [label="Estop / resume\n急停不需 Agent 批准\n恢复走管理员路径", fillcolor="#FCA5A5", shape=note];
+
+    agent -> cbapu [label="提议"];
+    cbapu -> kernel -> cbapd -> env;
+    env -> facts [label="回流"];
+    facts -> accept;
+    accept -> kernel [color="#DB2777", style=bold, label="事实验收"];
+    kernel -> audit [style=dotted, color="#475569"];
+    kernel -> estop [style=dotted, color="#B91C1C"];
+    accept -> agent [style=dashed, color="#7C3AED", label="完成 / 拒绝"];
+  }
+
+  action -> agent [style=dashed, color="#7C3AED", label="动作提议", ltail=cluster_jepa, lhead=cluster_cpnc];
+
+  conclusion [
+    shape=note,
+    fillcolor="#FFF7ED",
+    color="#FDBA74",
+    fontsize="15",
+    label=<<b>合起来的最小闭环</b><br/>JEPA/INTACT 产出动作 → CPNC 授权/执行 → 设备返回事实 → Acc 只看事实验收<br/><br/><font color="#9A3412">JEPA 不负责权限；CPNC 不负责表示。<br/>预测不是事实；result.ok 也不是事实。</font>>
+  ];
+
+  jepa_note [shape=note, fillcolor="#FEFCE8", color="#FDE047", fontsize="12",
+    label="SADL：修的是表示坍塌（collapse）\nINTACT：做的是目标意图 → 动作（search-free）\n它们仍可能学背景捷径 / 控制无关最优"];
+  cpnc_note [shape=note, fillcolor="#F0FDF4", color="#86EFAC", fontsize="12",
+    label="CPNC：不吸收 Agent 大脑\n只持有设备 Authority + Evidence\n因此可接 JEPA / LLM / 规则 Agent"];
+
+  sadl -> jepa_note [style=invis];
+  estop -> cpnc_note [style=invis];
+  accept -> conclusion [style=invis, color="#FDBA74"];
+}
