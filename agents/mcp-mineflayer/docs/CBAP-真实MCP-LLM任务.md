@@ -6,10 +6,10 @@
 
 ## 内存清理
 
-先停掉我们自己的旧链路，只保留真实外部 MCP 外设：
+停用本项目的 legacy 链路，仅保留真实外部 MCP 外设：
 
 ```text
-停止：外挂/车钩.py（旧脑）
+停止：legacy adapter（插件编排器）
 停止：node node/server.js（旧手）
 保留：Minecraft Java server
 保留：agents/mcp-mineflayer/tools/mcp_dashboard.py + external mineflayer-mcp（MCPBody）

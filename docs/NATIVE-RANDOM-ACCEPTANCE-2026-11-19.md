@@ -2,7 +2,7 @@
 
 - Date: 2026-11-19
 - Result: **PASS**, based on server inventory facts, not `result.ok`.
-- Path: native brain (`agents/cyberdyne/plugins/车钩.py` in legacy mode) -> native task stack -> native hand (`hand/node/server.js`) -> Minecraft 1.21.1.
+- Path: native planner (legacy adapter) -> native task stack -> native hand (`hand/node/server.js`) -> Minecraft 1.21.1.
 
 ## Run setup
 

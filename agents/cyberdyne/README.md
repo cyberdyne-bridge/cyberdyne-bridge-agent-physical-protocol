@@ -1,61 +1,46 @@
-# Cyberdyne MC Agent
+# Cyberdyne Minecraft Agent Adapter
 
-Status: **legacy brain, migrated entrypoint / ours**
-
-This is our original MC Agent:
+Reference adapter for a native Minecraft agent integrated through CPNC/CBAP.
 
 ```text
-brain/bridge.py          brain
-hand/node/server.js      hand
-plugins/                 hot-plug carriages
+brain/                  legacy task/planning runtime
+hand/node/server.js     Minecraft body implementation
+plugins/                optional hot-pluggable modules
+tools/                  local launch and validation scripts
+smoke.py                adapter smoke test
 ```
 
-The brain/hand direct UDS path is **legacy** and does not go through CBAP.
-The hand can also be wrapped by `McDriver` as the CBAP device
-`mc://bot/DeepSeek`.
+## Integration
 
-M4 migration wrapper:
-
-```text
-agents/cyberdyne/brain/bridge_cbap.py
-agents/cyberdyne/tools/启动大脑-cbap.sh
-```
-
-It keeps the legacy brain but replaces `接线口` with `CBAPHandAdapter`.
-The original direct hand path remains frozen and is not the recommended runtime.
-
-M4 removed the root compatibility shims. Use the physical paths or the
-CBAP wrapper:
+The direct brain–body Unix-socket path is a legacy interface. The recommended
+path wraps the body through the CBAP adapter:
 
 ```text
 agents/cyberdyne/brain/bridge_cbap.py
 agents/cyberdyne/tools/启动大脑.sh
-agents/cyberdyne/tools/启动手.sh
 ```
 
-The old direct brain/hand path is frozen; it is not a second controller.
-
-Local smoke: `python3 agents/cyberdyne/smoke.py`
-Agent tools: `agents/cyberdyne/tools/`; root launch shims were removed in M4.
-
-## 插件（车厢）
-
-`plugins/` 下每个目录是一个热插拔车厢：`manifest.json` + 入口脚本。
-声明 `可热拔: true` 的车厢，`卸下()` 会原样还原它打过的补丁点。
-
-### 自我模型（`plugins/自我模型/`）
-
-只读观察者，车厢 113，v0.2.1。
+The CBAP device identifier is:
 
 ```text
-补丁点    任务栈.接 / _下一步 / _失败 / _看完成了没 / _下发
-只写      logs/自我模型.jsonl
-不改      任务栈、动作、veto、bridge.py、其它车厢
-记录      predicted vs actual、物理体检报告、回执噪声、owned / chest 真读数
+mc://bot/DeepSeek
 ```
 
-边界：每个钩子第一件事都是回调原函数并原样返回；观察者自身的异常只写账，
-不会让主链因为它失败；卸下时原样还原五个方法。
+The direct legacy path is retained for compatibility and is not a second
+control plane. Historical design notes are archived under
+[`archive/legacy-notes/`](../../archive/legacy-notes/).
 
-来源：`boundary-lab` 的 P2–P4 研究线，2026-10-22 经请示/批复接入
-（先当身体、不先当大脑；先观察、不抢任务栈）。
+## Optional modules
+
+`plugins/` contains self-contained, hot-pluggable modules with a `manifest.json`
+and entry script. A module marked removable must restore any patched methods
+when unloaded. Modules are optional extensions, not part of the CBAP protocol.
+
+The read-only self-observation module records predicted vs. observed task state
+to `logs/自我模型.jsonl` and must not alter task execution or veto decisions.
+
+## Local validation
+
+```bash
+python3 agents/cyberdyne/smoke.py
+```

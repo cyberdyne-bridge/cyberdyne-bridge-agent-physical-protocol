@@ -94,14 +94,14 @@ adapter node --check pass
 /pause
 ```
 
-`/state` 是我们 adapter 的 patch 加的，不是上游默认接口。
+`/state` 是适配器补丁增加的，不是上游默认接口。
 
 ### 这意味着
 
 ```text
 Voyager 是 2023 年的 research code
 不是本地 Qwen-ready 的 planner
-上游默认不是 1.21.1 的 body；我们用兼容补丁验证了 1.21.1 bridge
+上游默认不是 1.21.1 的 body；本项目用兼容补丁验证了 1.21.1 bridge
 没有测试套件
 ```
 

@@ -98,7 +98,7 @@ DNS 生效后再回 GitHub Pages 点一次 Custom domain 的保存/验证。HTTP
 ## 边界
 
 ```text
-不接 25565 / 8765 / RCON / 车钩 socket
+不接 25565 / 8765 / RCON / 控制面 socket
 不放日志、记忆、任务栈、key
 站点内容只来自公开仓库
 ```

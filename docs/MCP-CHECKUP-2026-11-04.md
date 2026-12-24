@@ -210,7 +210,7 @@ definition_digest                  full object, order-normalized
 官方 1.x 7 台 × 3 次 × 3 probes    0 order warning
 官方 2.x 7 台 × 3 次 × 3 probes    0 order warning
 官方 rotated-order fixture         order WARNING, definition STABLE
-我们的 drift fixture               order INFO (1 tool), definition CHANGED
+本项目的 drift fixture               order INFO (1 tool), definition CHANGED
 4 tools × 24 permutations          24/24 fixed order pass
 ```
 

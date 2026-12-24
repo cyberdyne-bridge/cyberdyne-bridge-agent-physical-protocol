@@ -1,205 +1,299 @@
-# Critical Protocol: NEKXSR Core
+# Critical Protocol: NEKXSR Core (CPNC)
 
-### 临界协议：中枢核 · CPNC
+**A fact-grounded control-plane protocol for agents acting in the physical world**
 
-> Current project: **Critical Protocol: NEKXSR Core (CPNC)**, an **experimental fact-grounded control-plane protocol family** addressing **acceptance collapse** in physical-world agents. **CBAP is the Agent–device control subprotocol under CPNC (v1)**. The old project name Cyberdyne Bridge is retired; `CBAP` / `cbap` remain the subprotocol code namespace. See [`NAMING.md`](NAMING.md).
+> Critical Protocol: NEKXSR Core (CPNC) is an experimental, fact-grounded
+> control-plane protocol family. **CBAP** is its Agent–device control
+> subprotocol (v1). This repository contains the specification, reference
+> implementation, security validation, and evaluation artifacts.
+> Minecraft is used only as a low-cost, observable, reproducible sandbox.
 
-> **M4 archive note:** the root `bridge.py` / `node` / `外挂` shims are removed.
-> The default legacy-brain entrypoint is
-> `agents/cyberdyne/brain/bridge_cbap.py`; the old direct path is frozen.
-> See `docs/M4-Legacy-Decision.md`.
+[![CPNC](https://img.shields.io/badge/CPNC-Critical%20Protocol-0f766e?style=flat-square)](spec/README.md)
+[![CBAP](https://img.shields.io/badge/CBAP-v1-14b8a6?style=flat-square)](spec/README.md)
+[![Conformance](https://img.shields.io/badge/conformance-129%2F129-14b8a6?style=flat-square)](tools/cbap_conformance.py)
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square)](kernel/)
+[![License](https://img.shields.io/badge/license-MIT-111827?style=flat-square)](LICENSE)
 
-**A reference implementation of an Agent–physical-world protocol.**
-Minecraft is not the point — it is only the cheap, observable, reproducible physics sandbox we test in.
-
-[中文版见 `README.md`](README.md) · Chinese version: [`README.md`](README.md)
-[Full English legal pack](LEGAL/en/LEGAL-HANDBOOK.md) · not legal advice
-
----
-
-## ⚠️ Disclaimer
-
-Please read this before you clone, build, run, modify, or redistribute anything here.
-By doing any of those things you agree to the terms below.
-
-**1. Local use only — public servers are off-limits.**
-This project is for local single-player worlds, private LAN servers, and
-agent-architecture research. Do **not** point it at any server you are not
-authorised to use. The client is a headless bot (mineflayer) and would very
-likely trip anti-cheat systems; any resulting ban is on you. Do not use it to
-degrade anyone else's game.
-
-**2. Autonomous behaviour and physical risk.**
-A language model is in the loop for task planning. There is a fail-closed
-whitelist and a two-way validator in front of everything, but model
-hallucination, latency, or physics bugs can still cause unexpected actions
-(mining the wrong block, getting stuck, falling into lava). You run it at your
-own risk. If you point it at a cloud LLM you pay the token bill; hardware
-protection scripts are included but you are responsible for your own machine
-and your own save files. Linux only — Windows compatibility is explicitly out
-of scope.
-
-**3. Copyright.**
-Not affiliated with Mojang Studios, Microsoft, or NetEase. Minecraft is a
-trademark of Mojang Studios. Dependencies (mineflayer and friends) keep their
-own licences. A large share of the code and essentially all of the test
-assertions in this repository were written by an AI assistant; the human author
-designed the architecture, set the safety rules, and did the final acceptance.
-Provided **AS IS**, without warranty of any kind.
+[中文版](README.md) · [Website](https://www.cyberdyne-bridge.com/) · [Specification](spec/README.md) · [Security boundary](docs/SECURITY-HARDENING.md) · [Documentation index](docs/README.md)
 
 ---
 
-## What this actually is
+## Abstract
 
-One sentence: **a protocol and reference implementation for an agent acting in
-the physical world; Minecraft is only the sandbox.**
+The outcome of a physical-world agent cannot be established by the agent's own
+report. Prediction losses, tool return values, and the agent-reported
+`result.ok` are proxies: they can indicate success while the physical state has
+not changed. This repository uses the term **acceptance collapse** for the
+failure mode in which an acceptance predicate depends only on agent claims, or
+lacks an independent source of facts; when this happens, a constant `ok` becomes
+a degenerate optimal strategy.
 
-The interesting problems are not Minecraft problems. They are: what should the
-interface between a planner and a body look like when information is
-incomplete, actions have cost, and the world changes underneath you? Minecraft
-happens to be a cheap, observable, reproducible place to answer that.
+CPNC (Critical Protocol: NEKXSR Core) studies this problem and specifies an
+**experimental, fact-grounded control plane**. Agents propose actions; a kernel
+grants capabilities and leases with fencing tokens, enforces approvals and
+emergency stops, and accepts outcomes only from independent server/device facts.
+CBAP is the Agent–device control subprotocol under CPNC; it defines sessions,
+leases, idempotency, cancellation, emergency stop, fact reporting, and audit.
 
+**Terminology note:** acceptance collapse is the problem, not CPNC itself; CPNC
+is an experimental protocol approach to the problem. See [`NAMING.md`](NAMING.md).
+
+---
+
+## 1. Research Question
+
+What interface, authority boundary, and acceptance criterion does an agent need
+when information is incomplete, actions have cost, and the world changes?
+
+This project focuses on four issues:
+
+1. **Execution authority:** an agent may propose actions, but does not obtain
+   device write authority by itself; concurrent agents require leases and
+   fencing.
+2. **Fact-grounded acceptance:** task completion is determined by independent
+   device/server facts, not by an agent's self-report.
+3. **Controlled failure:** unknown input, stale state, exceptions, and audit
+   failures fail closed; emergency stop does not require agent approval.
+4. **Observability and reproducibility:** critical actions are auditable, and
+   evaluation can be repeated in new randomized environments.
+
+CPNC does not address perception, representation learning, or general planning.
+It defines the authority and evidence boundary for physical execution. A working
+paper draft is available at [`docs/CPNC-PAPER-DRAFT-2026-11-19.md`](docs/CPNC-PAPER-DRAFT-2026-11-19.md).
+
+---
+
+## 2. Design Claims
+
+```text
+Agents are replaceable.
+Device drivers are replaceable.
+Acceptance criteria must be independent of the agent.
 ```
-                    ┌──────────────────────────────┐
-   cloud LLM ──────▶│  model layer / two-way xlate │ 听不懂的话 → structured intent
-                    └──────────────┬───────────────┘
-                                   │ fail-closed checks (whitelist / coords / counts)
-                    ┌──────────────▼───────────────┐
-                    │  command layer (rules first)  │ millisecond, zero cost
-                    └──────────────┬───────────────┘
-                    ┌──────────────▼───────────────┐
-                    │  task stack (multi-step, resumable) │ facts decide, not receipts
-                    └──────────────┬───────────────┘
-                    ┌──────────────▼───────────────┐
-   reflex layer ★ vetoes ▶│  survive / fight / flee / eat │ <50 ms, beats everything
-                    └──────────────┬───────────────┘
-                    ┌──────────────▼───────────────┐
-   thermal guard ──▶│  ticker (1Hz / 5Hz adaptive)  │
-                    └──────────────────────────────┘
+
+- Agents are fallible proposers, not sources of fact.
+- The kernel holds device authority, not the agent.
+- Acceptance reads independent device/server facts.
+- Failure is fail-closed; emergency stop needs no agent approval.
+- Recovery/resume is a restricted human/operator path.
+- Critical actions are recorded in a verifiable audit chain.
+
+---
+
+## 3. Architecture
+
+```text
+          ┌──────────────────────────────────────────────┐
+          │                   Agent                      │
+          │       planner / policy / learned model       │
+          └──────────────────────┬───────────────────────┘
+                                 │ CBAP-U
+                                 │ intent / action / lease
+          ┌──────────────────────▼───────────────────────┐
+          │               CPNC Kernel                    │
+          │ capability · lease · fencing · approval      │
+          │ estop · audit · independent-fact validation  │
+          └──────────────────────┬───────────────────────┘
+                                 │ CBAP-D
+                                 │ device action / state
+          ┌──────────────────────▼───────────────────────┐
+          │                Driver / Adapter              │
+          │     Minecraft · MCP · desktop · simulator    │
+          └──────────────────────┬───────────────────────┘
+                                 │
+                       ┌─────────▼─────────┐
+                       │ Device / Server   │
+                       │ independent facts │
+                       └───────────────────┘
 ```
 
-- **Brain** — `bridge.py`, Python, standard library only: reflex layer, task
-  stack, perception, translator, heartbeat, memory.
-- **Body** — `node/server.js`, Node + mineflayer: actually digs, places,
-  crafts, opens chests.
-- They talk over a **Unix domain socket, one JSON object per line**, no extra
-  dependencies.
-- New capabilities are **hot-pluggable carriages** (`外挂/<name>/`). A carriage
-  may only wrap classes; it may **not** replace a top-level object of the main
-  chain. The constitution check runs at startup and refuses to start otherwise.
+- **CBAP-U:** Agent-side system-call and request surface.
+- **CBAP Kernel:** sessions, capabilities, leases, fencing, approval, emergency
+  stop, cancellation, audit, and fact validation.
+- **CBAP-D:** device-side driver ABI.
+- **Driver:** device/environment adapter; it does not decide task completion.
+- **Device / Server:** independent source of facts.
 
-### What is worth reading here
+See [`spec/README.md`](spec/README.md) and [`docs/REPO_LAYOUT.md`](docs/REPO_LAYOUT.md).
 
-Not "it plays Minecraft". These are the protocol-level decisions, each with the
-incident that produced it:
+---
 
-| Decision | Why it exists |
+## 4. CBAP v1 Protocol Surface
+
+CBAP v1 uses a local Unix socket and NDJSON:
+
+```text
+open / close
+read / write / ioctl / poll
+lease / release
+estop / resume
+stat / device_list
+approval_list / approval_approve / approval_deny
+admin_release / registry_reload
+```
+
+| Mechanism | Semantics |
 |---|---|
-| **Completion is judged on facts, never on receipts** | "I sent the command" is not evidence; the item must actually be in the inventory |
-| **Fail-closed, and never silent** | Unknown/unclear/missing parameters ⇒ refuse, log, and speak up. Swallowed exceptions are harder to debug than crashes |
-| **Coordinates come from evidence only** | No guessing, no `or [0,0,0]` fallbacks — there is a dedicated auditor for this |
-| **Self-healing is minimal-invasive** | When blocked, insert one step in place; never discard the running plan |
-| **Memory can be disproved and survives restarts** | A "dug-cells ledger", plus the last five minutes of block changes replayed at startup |
-| **One criterion, one implementation** | Two copies of the same rule always drift apart (we tried; it was bad) |
+| **Capability** | Per-agent device and operation permissions; ordinary agents have no estop/admin |
+| **Lease** | Single writer per device; FIFO waiters; TTL; explicit release |
+| **Fencing** | A stale owner is rejected after ownership changes |
+| **Idempotency** | Same key does not repeat execution within the replay window; TTL and capacity bounds |
+| **Approval** | Only policy-configured high-risk actions; estop needs no approval |
+| **Estop / resume** | Estop latches; resume is a restricted operator/admin path |
+| **Independent facts** | Acceptance reads independent device/server facts, not agent claims |
+| **Audit** | Append-only JSONL, sequence, hash chain, checkpoint |
 
-The full set (16 rules, each with the story that taught it) is in
-[`tools/老祖思维-写py的方法.py`](tools/老祖思维-写py的方法.py)
-(`python3 tools/老祖思维-写py的方法.py 9` prints rule 9; the file is Chinese).
-
-### Honest status
-
-- As of **2026-10-10** it can, from scratch — empty inventory, memory wiped,
-  only food — chop a tree, make planks, a crafting table, a wooden pickaxe,
-  dig down to stone, and craft a **stone pickaxe** on its own.
-- It also **gets stuck often**: it wanders, retries the same failing step, and
-  needs a human reading logs to find the real cause. The most honest part of
-  this repository is `docs/日志摘录/` — the real ledgers, failures included.
-- **Not done**: multi-agent work, cross-agent protocols, performance work,
-  plugin distribution, or a second sandbox beyond Minecraft.
-- Code comments are **mostly Chinese** (~34k lines contain Chinese). This
-  English README exists; the comment translation is being done in batches.
-  We are not going to pretend it is finished.
+Normative details: [`spec/cbap-v1.md`](spec/cbap-v1.md).
 
 ---
 
-## Layout
+## 5. Security and Evidence Model
 
-```
-agents/cyberdyne/brain/bridge.py    frozen legacy source (no root shim)
-config.json            every switch and threshold
-node/                  body: server.js + action plugins + pathfinder
-node/测试/             body-side JS assertions (node --test)
-外挂/                  carriages (one directory each: manifest.json + patch + tests)
-外挂/常识/             local knowledge base: recipes / drops / mining matrix + solver + cache
-外挂/车钩.py           carriage framework + development constitution
-tools/                 supervisor, watchdog, local translator, auditors, acceptance tools
-docs/                  milestone reports / drafts / retros / diaries
-docs/日志摘录/         desensitised real ledgers (task / body / LLM audit / heartbeat)
-docs/日记/             the agent's own diaries (first person, Chinese)
-```
+CPNC does not assume that an agent is trusted, and does not equate a tool return
+with a physical fact.
 
----
+| Layer | Implemented controls |
+|---|---|
+| Identity | Private Unix socket; peer UID check; token/operator token separation; `O_NOFOLLOW` |
+| Permissions | Device allowlist; separated read/write/lease/estop/admin capabilities |
+| Concurrency | Per-device lease, FIFO, fencing, inflight limits |
+| Failure handling | Fail-closed; reject unknown/stale input; explicit exception audit |
+| Stop and recovery | Estop needs no agent approval; console has no resume endpoint; restricted resume |
+| Audit | JSONL hash chain; checkpoint; optional HMAC; optional remote ack; fail-closed on write failure |
+| Device isolation | MCP environment allowlist, rlimits, process-group cleanup, output caps, manifest pin |
+| Supply chain and regression | Conformance, unit tests, silent-exception ratchet, secret scan, static checks, dependency audit |
 
-## Getting started
-
-> Prerequisite: `cd node && npm install`.
-> The recipe table ships as a pre-built cache
-> (`外挂/常识/缓存/原版配方.json`, ~265 KB), so Mojang's `server.jar` is **not**
-> needed.
-
-```bash
-cd node && npm install && cd ..
-bash tools/cbap_conformance.py --target fake   # CBAP subprotocol gate
-```
-
-The red-line file `bridge.py` is fingerprint-checked (`658c947ec7f33d37`) at the
-end of the gate; if it changed, the gate goes red.
-
-Running it for real needs a local Minecraft server (RCON, offline mode):
-
-```bash
-bash agents/cyberdyne/tools/启动服务端.sh   # server
-bash agents/cyberdyne/tools/启动手.sh       # body
-bash agents/cyberdyne/tools/启动大脑.sh      # legacy brain over CBAP
-MC_RCON_PASSWORD=your-password python3 tools/rcon.py "list"
-```
-
-Passwords come from environment variables only; there are no real credentials
-in this repository.
+Full controls and residual risks: [`docs/SECURITY-HARDENING.md`](docs/SECURITY-HARDENING.md),
+[`docs/M1-Trust-Boundary.md`](docs/M1-Trust-Boundary.md),
+[`docs/M2-Protocol-1.1.md`](docs/M2-Protocol-1.1.md),
+[`docs/M3-Operator-Productization.md`](docs/M3-Operator-Productization.md), and
+[`docs/ENTERPRISE-CODE-REVIEW-2026-11-19.md`](docs/ENTERPRISE-CODE-REVIEW-2026-11-19.md).
 
 ---
 
-## Milestones (M1 → M7b)
+## 6. Reference Implementation and Agent Adapters
 
-| Stage | What it did | Report |
+```text
+kernel/                 CBAP Kernel: sessions / leases / security / estop / audit
+console/                Local operator console
+spec/                   CBAP v1 and device contracts
+drivers/                Device drivers and adapters
+agents/                 Agent adapter subrepositories
+tests/                  Conformance, security, MCP, native, and body tests
+tools/                  Conformance, fault injection, audit, scanning, acceptance tools
+docs/                   Protocol, security, evaluation records, and paper drafts
+archive/                Historical research notes and archived material
+```
+
+Active Agent adapters:
+
+| Adapter | Device | Integration |
 |---|---|---|
-| M1 | Brain/body split: Unix socket protocol + reconnect | `docs/M1-test-report.md` |
-| M2 | Hot-pluggable plugins: new abilities in `node/plugins/`, main chain untouched | `docs/M2-test-report.md` |
-| M3 | Command layer: Chinese phrases → structured actions (pure rules, ms) | `docs/M3-test-report.md` |
-| M4 | Combat: retaliate / fight / combo (**constitution: the LLM may never attack directly**) | `docs/M4-*` |
-| M4c | Task stack: multi-step / fact-based completion / resumable / detours | `docs/M4c-*` |
-| M5–M6 | Perception (sight/sound/touch) + two-way translator + autonomous heartbeat | `docs/M5M6-*` |
-| M7a | Memory: places / events / people / unfinished business | `docs/M7a-*` |
-| M7b | Action surface: craft / take from chest / put into chest — via a carriage, **zero main-chain changes** | `docs/M7b/` |
-| 2026-10 | Carriage-based self-healing, dug-cells ledger, dig-binds-pickup, warm start | `tools/老祖思维-写py的方法.py` |
+| [`agents/cyberdyne`](agents/cyberdyne/) | Minecraft bot | CBAP adapter; native task stack/hand is optional |
+| [`agents/mcp-mineflayer`](agents/mcp-mineflayer/) | Minecraft MCP | MCP stdio JSON-RPC |
+| [`agents/mindcraft`](agents/mindcraft/) | Minecraft agent | state / prompt / stop |
+| [`agents/voyager`](agents/voyager/) | Minecraft agent | state / exec / forward / say / stop |
 
-Every milestone is accepted the same way:
+Historical engineering notes are archived under
+[`archive/legacy-notes/`](archive/legacy-notes/) and are not current protocol
+specification.
+
+---
+
+## 7. Evaluation and Reproducibility
+
+Basic conformance check:
 
 ```bash
-git diff <baseline> -- bridge.py   # must be empty — not one byte changed
-sha256sum bridge.py                # 658c947ec7f33d37…
+python3 tools/cbap_conformance.py --target fake
 ```
 
-## The agent's diaries
+Current CI covers:
 
-Three first-person diaries live in [`docs/日记/`](docs/日记/)
-(2026-10-07 / 2026-10-08 / 2026-10-10). Written by the agent itself, in Chinese.
+```text
+Python compile
+CBAP / CPNC tests
+MCP tests
+Native tests
+Body tests
+JS behavior tests
+silent-exception ratchet
+secret scan
+ruff fatal rules
+bandit high-severity gate
+npm audit
+```
 
-## Skin
+Primary evaluation records:
 
-`assets/DeepSeek-skin.png`.
+- Randomized-world end-to-end acceptance (native adapter, cleared inventory,
+  randomized location, server inventory fact):
+  [`docs/NATIVE-RANDOM-ACCEPTANCE-2026-11-19.md`](docs/NATIVE-RANDOM-ACCEPTANCE-2026-11-19.md)
+- Code review and residual risk:
+  [`docs/ENTERPRISE-CODE-REVIEW-2026-11-19.md`](docs/ENTERPRISE-CODE-REVIEW-2026-11-19.md)
+- MCP status and boundary:
+  [`docs/MCP-UPSTREAM-STATUS.md`](docs/MCP-UPSTREAM-STATUS.md)
 
-## Licence
+Limitations:
 
-MIT — see [`LICENSE`](LICENSE). Minecraft is a trademark of Mojang Studios; this
-project is not affiliated with Mojang.
+- The primary validation environment is a Minecraft sandbox, not a general
+  physical robot.
+- CPNC does not claim to solve JEPA/representation learning or physical safety.
+- The audit chain is not a hardware root of trust.
+- Historical reports are experimental records, not current normative clauses.
+
+---
+
+## 8. Documentation
+
+Full index: [`docs/README.md`](docs/README.md).
+
+Core entry points:
+
+```text
+NAMING.md                              naming hierarchy and terminology
+spec/README.md                         specification entry point
+spec/cbap-v1.md                        CBAP v1 specification
+docs/CPNC-PAPER-DRAFT-2026-11-19.md    working paper draft
+docs/SECURITY-HARDENING.md             security hardening and residual risk
+docs/CBAP-参数手册.md                  protocol/kernel/driver/console parameters
+docs/START-10MIN.md                    quick validation path
+docs/REPO_LAYOUT.md                    main repository/subrepository/archive layout
+```
+
+---
+
+## 9. Status and Limitations
+
+```text
+Reference implementation: CBAP v1
+Source release: v1.7.6
+Primary validation environment: Minecraft 1.21.1 sandbox
+Active Agent adapters: 4
+Main repository scope: protocol, kernel, security, audit, validation artifacts
+```
+
+```text
+No physical-safety guarantee
+No perception, representation-learning, or general-planning solution
+No acceptance of agent self-report as physical fact
+Minecraft-specific behavior is not general protocol semantics
+Archived historical documents are not current specification
+```
+
+---
+
+## 10. Citation, License, and Contributions
+
+- Working paper draft: `docs/CPNC-PAPER-DRAFT-2026-11-19.md` (not submitted;
+  verify the version before citing).
+- License: MIT; third-party components and patches retain their own licenses.
+  See [`LICENSE`](LICENSE), [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md),
+  and [`TRADEMARKS.md`](TRADEMARKS.md).
+- Security disclosure: [`SECURITY.md`](SECURITY.md).
+- Contributions: [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- Use boundaries: [`DISCLAIMER.md`](DISCLAIMER.md) and [`LEGAL/`](LEGAL/).
+
+This is research software provided **AS IS**. Minecraft is a trademark of
+Mojang Studios; this project is not affiliated with Mojang, Microsoft, NetEase,
+or the other third parties listed in the notices.

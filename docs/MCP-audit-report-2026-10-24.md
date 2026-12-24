@@ -508,7 +508,7 @@ mineflayer-mcp 的 move 事实存在传播延迟
 server-memory 2.0.0 对 GHOST 关系会明确拒绝
 ```
 
-如果主人手上的漏洞与以上不同，请补充：
+如操作员发现的漏洞与以上不同，请补充：
 
 ```text
 server / 版本

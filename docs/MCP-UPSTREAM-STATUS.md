@@ -148,7 +148,7 @@ approval UI 没有展示完整 args
 等 Security IG / transports-wg 有明确方向
 ```
 
-如果上游需要，我们可以提供：
+如上游需要，本项目可以提供：
 
 ```text
 JCS profile

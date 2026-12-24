@@ -121,7 +121,7 @@ python3 tools/扫吞异常.py
   合计 725 处吞异常
   纯静默 479 处
   有动作不出声 246 处
-  主链 69 处 (旧红线)
+  主链 69 处 (历史约束)
 
 logs/静默.jsonl
   5957 条
@@ -155,7 +155,7 @@ FileNotFoundError 的五类根因还没逐条修
 实机证据：
 
 ```text
-任务：常识：学主人挖石井
+任务：常识：学操作员挖石井
 16 步
 首步：{"动作":"挖","p":[844,63,-2],"允许挖脚下":true}
 
@@ -350,7 +350,7 @@ agents/cyberdyne/config.json
 5. `AuditChain.append` 对审计数据行没有 `fsync`，只对 checkpoint 做 `fsync`；崩溃窗口内最后一条审计可能丢失。
 6. `brain_adapter.发` 没有显式传 `fencing_token`；目前靠 `_op_write` 查 lease 兜底，但客户端缺少 fence 语义，迁移时容易误用。
 7. CBAP `TEST_POLICY` 由环境变量 `CBAP_TEST_MODE=1` 触发；需要在生产启动时显式拒绝/告警，防止测试策略误入生产。
-8. native hand/body 仍有大量 `catch {}` 和 `except Exception: pass`，与“不许静默”的项目宪法冲突。
+8. native hand/body 仍有大量 `catch {}` 和 `except Exception: pass`，与“不得静默”的项目宪法冲突。
 
 ## 5. 正向部分（不是全坏）
 

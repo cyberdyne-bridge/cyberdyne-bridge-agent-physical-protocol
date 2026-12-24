@@ -1201,7 +1201,7 @@ safe_state: bridge-stopped
 
 ### 10.4 Cyberdyne / Alice
 
-- Cyberdyne 自己脑/手使用 `McDriver` + `drivers/mc/device.json`。
+- Cyberdyne native adapter 使用 `McDriver` + `drivers/mc/device.json`。
 - Alice 只有源码归档，不是活跃子仓，不能声明可运行。
 
 ---
