@@ -49,6 +49,7 @@ evaluation records, implementation notes, and archived historical research.
 | Document | Purpose |
 |---|---|
 | [`CPNC-PAPER-DRAFT-2026-11-19.md`](CPNC-PAPER-DRAFT-2026-11-19.md) | Working paper draft: fact-grounded control and acceptance collapse |
+| [`EVALUATION-PROTOCOL.md`](EVALUATION-PROTOCOL.md) | Evaluation protocol: conditions, metrics, fault matrix, statistics, artifact schema |
 | [`NATIVE-RANDOM-ACCEPTANCE-2026-11-19.md`](NATIVE-RANDOM-ACCEPTANCE-2026-11-19.md) | Randomized-world end-to-end acceptance |
 | [`P1-LOCAL-AI-WORKPLAN.md`](P1-LOCAL-AI-WORKPLAN.md) | Local-model task division and acceptance protocol |
 | [`MCP-UPSTREAM-STATUS.md`](MCP-UPSTREAM-STATUS.md) | MCP upstream status and local mitigation |

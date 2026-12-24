@@ -22,6 +22,7 @@ docs/ARCHITECTURE.md                   architecture and evidence flow
 spec/README.md                         specification entry point
 spec/cbap-v1.md                        CBAP v1 protocol
 docs/README.md                         full documentation index
+docs/EVALUATION-PROTOCOL.md            evaluation protocol and reporting gates
 llms.txt                               machine-readable index for LLM agents
 ```
 

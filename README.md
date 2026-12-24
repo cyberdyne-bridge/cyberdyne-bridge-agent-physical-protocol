@@ -255,6 +255,7 @@ NAMING.md                              命名层级与概念术语
 spec/README.md                         协议规范入口
 spec/cbap-v1.md                        CBAP v1 规范
 docs/CPNC-PAPER-DRAFT-2026-11-19.md     论文工作草稿
+docs/EVALUATION-PROTOCOL.md            评测协议、指标、故障矩阵与报告门槛
 docs/SECURITY-HARDENING.md             安全加固与残余风险
 docs/CBAP-参数手册.md                  协议/Kernel/驱动/Console 参数
 docs/START-10MIN.md                    快速验证路径

@@ -30,6 +30,7 @@
 
 - [Working paper draft](docs/CPNC-PAPER-DRAFT-2026-11-19.md): acceptance collapse, CPNC, JEPA relation.
 - [CPNC/JEPA/INTACT overview](docs/CPNC-JEPA-INTACT-OVERVIEW.svg): relationship between representations and control authority.
+- [Evaluation protocol](docs/EVALUATION-PROTOCOL.md): conditions, metrics, fault matrix, statistics, artifact schema.
 - [Randomized acceptance](docs/NATIVE-RANDOM-ACCEPTANCE-2026-11-19.md): server-inventory verified stone pickaxe run.
 - [MCP upstream status](docs/MCP-UPSTREAM-STATUS.md): upstream status and local mitigation.
 

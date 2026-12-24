@@ -265,6 +265,7 @@ NAMING.md                              naming hierarchy and terminology
 spec/README.md                         specification entry point
 spec/cbap-v1.md                        CBAP v1 specification
 docs/CPNC-PAPER-DRAFT-2026-11-19.md    working paper draft
+docs/EVALUATION-PROTOCOL.md            evaluation protocol, metrics, fault matrix, reporting gates
 docs/SECURITY-HARDENING.md             security hardening and residual risk
 docs/CBAP-参数手册.md                  protocol/kernel/driver/console parameters
 docs/START-10MIN.md                    quick validation path
