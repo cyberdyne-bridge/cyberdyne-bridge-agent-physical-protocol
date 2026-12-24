@@ -10,6 +10,8 @@
 [![CPNC](https://img.shields.io/badge/CPNC-Critical%20Protocol-0f766e?style=flat-square)](spec/README.md)
 [![CBAP](https://img.shields.io/badge/CBAP-v1-14b8a6?style=flat-square)](spec/README.md)
 [![Conformance](https://img.shields.io/badge/conformance-129%2F129-14b8a6?style=flat-square)](tools/cbap_conformance.py)
+[![PQ TLS](https://img.shields.io/badge/PQ%20TLS-TLS%201.3%20%2B%20X25519MLKEM768-0f766e?style=flat-square)](docs/CPNC-TLS-PQC.md)
+[![Verify](https://github.com/cyberdyne-bridge/cyberdyne-bridge-agent-physical-protocol/actions/workflows/verify.yml/badge.svg)](https://github.com/cyberdyne-bridge/cyberdyne-bridge-agent-physical-protocol/actions/workflows/verify.yml)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square)](kernel/)
 [![License](https://img.shields.io/badge/license-MIT-111827?style=flat-square)](LICENSE)
 
