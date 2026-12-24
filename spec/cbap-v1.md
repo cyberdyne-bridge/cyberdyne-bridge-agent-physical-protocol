@@ -6,7 +6,7 @@
 - **范围**：Agent ↔ Kernel 的系统调用 ABI（CBAP-U），以及 Kernel ↔ Driver 的驱动 ABI（CBAP-D）
 - **不包含**：Minecraft 动作语义、驱动实现、包管理器、具体调度算法
 
-> 命名层级：**CPNC**（Critical Protocol: NEKXSR Core / 临界协议：中枢核）是项目与协议族；**CBAP 是 CPNC 下的 Agent ↔ 设备控制子协议**。本文定义 CBAP v1，因此系统调用层与驱动层分别称为 CBAP-U / CBAP-D。完整约定见仓库根目录 [`NAMING.md`](../NAMING.md)。
+> 命名层级：**CPNC**（Critical Protocol: NEKXSR Core / 临界协议：中枢核）是一个实验性的、事实优先的控制面协议族，针对验收坍缩（acceptance collapse）；**CBAP 是 CPNC 下的 Agent ↔ 设备控制子协议**。本文定义 CBAP v1，因此系统调用层与驱动层分别称为 CBAP-U / CBAP-D。完整约定见仓库根目录 [`NAMING.md`](../NAMING.md)。
 
 > 本文中与当前实现不同的条目，统一以 [`implementation-matrix.md`](implementation-matrix.md) 为准。
 > 未出现在 1.0 矩阵中的功能，不得用于 “CBAP v1 compatible” 声明。

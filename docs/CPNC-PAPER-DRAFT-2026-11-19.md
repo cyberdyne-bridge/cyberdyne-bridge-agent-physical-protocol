@@ -1,9 +1,11 @@
-# 事实优先的控制面：面向物理世界智能体的 CPNC 协议
+# 事实优先的控制面：面向物理世界智能体的 CPNC 协议（实验性）
 
 **工作草稿 v0.1 · 2026-11-19**
 
 > 状态：这是可讨论的 system/position paper 草稿，不是投稿终稿。  
 > 当前证据足以支撑“问题、协议、实现、初步端到端案例”，还不足以宣称完整的安全证明或通用机器人结论。
+
+> **术语约定：** CPNC 是实验性、事实优先的控制面协议族；“验收坍缩（acceptance collapse）”是它针对的失效模式，不是 CPNC 本身。CBAP 是 CPNC 下的 Agent ↔ 设备控制子协议。详见 [`NAMING.md`](../NAMING.md)。
 
 ---
 
@@ -11,11 +13,11 @@
 
 物理世界智能体的成功标准不能由智能体自己宣布。预测模型的低损失、Agent 返回的 `result.ok`，都只是代理指标：它们可以在物理事实没有改变时仍然“看起来成功”。最近围绕 JEPA 的公开讨论再次暴露了这个问题：一个表示可以在预测目标上达到最优，却丢弃控制真正需要的状态；一个策略可以内部自洽，却无法在真实世界完成目标。
 
-本文提出 **CPNC（Critical Protocol: NEKXSR Core）**：把智能体的认知与设备的执行权威分开。Agent 只能提出动作；内核通过能力、租约、fencing token、审批和急停控制执行，并且只接受来自服务端/设备独立事实的验收结果。CPNC 下的 **CBAP（Cyberdyne Bridge Agent Protocol）** 子协议提供幂等命令、有界重放、失败关闭、哈希链审计，以及“只能急停、不能从控制台恢复”的操作边界。
+本文提出**实验性协议族 CPNC（Critical Protocol: NEKXSR Core）**：把智能体的认知与设备的执行权威分开。Agent 只能提出动作；内核通过能力、租约、fencing token、审批和急停控制执行，并且只接受来自服务端/设备独立事实的验收结果。CPNC 下的 **CBAP（Cyberdyne Bridge Agent Protocol）** 子协议提供幂等命令、有界重放、失败关闭、哈希链审计，以及“只能急停、不能从控制台恢复”的操作边界。
 
-本文形式化“声明/事实缺口”和“验收坍缩”（acceptance collapse），给出 CPNC/CBAP 的设计不变量、参考实现和初步评测。CPNC 不解决表示学习；它规定的是任何 LLM、JEPA 或规则大脑在物理世界产生作用之前必须遵守的权威边界和证据边界。
+本文形式化“声明—事实缺口”（claim–fact gap）和“验收坍缩”（acceptance collapse），给出 CPNC/CBAP 的设计不变量、参考实现和初步评测。CPNC 不解决表示学习；它规定的是任何 LLM、JEPA 或规则大脑在物理世界产生作用之前必须遵守的权威边界和证据边界。
 
-**关键词：** 物理世界智能体；控制面；事实优先；租约；fencing；可审计性；JEPA；表示坍缩
+**关键词：** 物理世界智能体；控制面；事实优先；验收坍缩；声明—事实缺口；租约；fencing；可审计性；JEPA；表示坍缩
 
 ---
 
@@ -25,7 +27,7 @@ Embodied agents increasingly act through heterogeneous tools and devices, but th
 
 We present **CPNC (Critical Protocol: NEKXSR Core)**, a control-plane protocol that separates agent cognition from device authority. Agents propose actions; a kernel grants capabilities and leases with fencing tokens, enforces approvals and emergency stops, and accepts outcomes only from independent server/device facts. Its Agent–device subprotocol, **CBAP**, provides idempotent commands, bounded replay, fail-closed error handling, an append-only hash-chained audit log, and an operator console that can stop but not resume an agent.
 
-We formalize the claim/fact gap and acceptance collapse, describe CPNC/CBAP design invariants, and report a reference implementation with conformance and adversarial tests and an initial end-to-end sandbox run in which a native agent builds a stone pickaxe from a cleared inventory at a random location, verified by server inventory rather than `result.ok`. CPNC does not solve representation learning. It defines the authority and evidence boundary required before an LLM, JEPA, or rule-based brain is allowed to affect the physical world.
+We formalize the claim–fact gap and acceptance collapse, describe CPNC/CBAP design invariants, and report a reference implementation with conformance and adversarial tests and an initial end-to-end sandbox run in which a native agent builds a stone pickaxe from a cleared inventory at a random location, verified by server inventory rather than `result.ok`. CPNC does not solve representation learning. It defines the authority and evidence boundary required before an LLM, JEPA, or rule-based brain is allowed to affect the physical world.
 
 ---
 
@@ -78,7 +80,7 @@ We formalize the claim/fact gap and acceptance collapse, describe CPNC/CBAP desi
 ### 1.4 贡献
 
 ```text
-C1. 问题抽象：提出 claim/fact gap 与 acceptance collapse。
+C1. 问题抽象：提出声明—事实缺口（claim–fact gap）与验收坍缩（acceptance collapse）。
 C2. 协议设计：CPNC 下的 CBAP v1，给出能力、租约、fencing、幂等、急停、审计和事实验收。
 C3. 参考实现：Kernel、异构设备驱动、控制台、MCP 适配和 native Minecraft Agent。
 C4. 初步评测：一致性/安全测试、故障注入、随机世界端到端案例，以及明确的失败和未完成项。
@@ -143,9 +145,9 @@ Acc(T, c, f)  只依赖任务 T 和独立事实 f；
               不允许 Agent 单方面把任务标成完成。
 ```
 
-定义 **claim/fact gap**：Agent 声明与物理事实之间可能存在不可由 Agent 自身观测的差异。
+定义 **声明—事实缺口（claim–fact gap）**：Agent 声明与物理事实之间可能存在不可由 Agent 自身观测的差异。
 
-定义 **acceptance collapse**：
+定义 **验收坍缩（acceptance collapse）**：
 
 > 如果验收谓词只读取 Agent 声明，或者不要求事实的独立来源，那么“永远返回 `ok`”就是一个最优策略；系统会坍缩成一个常量成功信号。
 

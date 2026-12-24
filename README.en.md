@@ -2,7 +2,7 @@
 
 ### 临界协议：中枢核 · CPNC
 
-> Current project: **Critical Protocol: NEKXSR Core (CPNC)**. **CBAP is the Agent–device control subprotocol under CPNC (v1)**. The old project name Cyberdyne Bridge is retired; `CBAP` / `cbap` remain the subprotocol code namespace. See [`NAMING.md`](NAMING.md).
+> Current project: **Critical Protocol: NEKXSR Core (CPNC)**, an **experimental fact-grounded control-plane protocol family** addressing **acceptance collapse** in physical-world agents. **CBAP is the Agent–device control subprotocol under CPNC (v1)**. The old project name Cyberdyne Bridge is retired; `CBAP` / `cbap` remain the subprotocol code namespace. See [`NAMING.md`](NAMING.md).
 
 > **M4 archive note:** the root `bridge.py` / `node` / `外挂` shims are removed.
 > The default legacy-brain entrypoint is

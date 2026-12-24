@@ -1,3 +1,5 @@
+> 术语说明：本文标题沿用历史名称 “code review / 代码审计”；按现行 CPNC 术语，其问题域归入**验收坍缩（acceptance collapse）**与发布审查。证据与结论不变。
+
 # Cyberdyne Bridge / CBAP / CPNC · 企业级代码审查
 
 - 审查日期：2026-11-19

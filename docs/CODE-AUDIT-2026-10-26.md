@@ -1,3 +1,5 @@
+> 术语说明：历史文档沿用 “code audit / 代码审计”；现行概念框架称其为**验收坍缩（acceptance collapse）**相关审查。证据与结论不变。
+
 # Critical Protocol: NEKXSR Core (CPNC) 代码审计
 
 - 日期：2026-10-26

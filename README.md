@@ -32,7 +32,9 @@
 >
 > 缺的是一个**能换身体、能验收、能急停**的协议。
 
-Critical Protocol: NEKXSR Core（CPNC）是项目与协议族；**CBAP 是其中负责 Agent ↔ 设备控制面的子协议**。当前参考实现为 CBAP v1：Agent 申请设备、执行动作，最后用**服务端事实**验收，而不是相信一句 `result.ok`。
+Critical Protocol: NEKXSR Core（CPNC）是一个**实验性的、事实优先的控制面协议族**；它针对物理世界智能体中的**验收坍缩（acceptance collapse）**问题：如果验收只看 Agent 自己返回的结果，“永远返回 `ok`”会变成一个退化的最优策略。**CBAP 是 CPNC 下负责 Agent ↔ 设备控制面的子协议**。当前参考实现为 CBAP v1：Agent 申请设备、执行动作，最后用**独立服务端事实**验收，而不是相信一句 `result.ok`。
+
+> 术语约定见 [`NAMING.md`](NAMING.md)：**CPNC 不是“验收坍缩”**；验收坍缩是问题，CPNC 是针对它的实验性协议做法。
 
 Minecraft 只是沙盒。真正想验证的是：
 
@@ -470,7 +472,7 @@ agents/*/docs/                         各 Agent 自己的接入文档
 
 ## GitHub About（复制用）
 
-> **CPNC（Critical Protocol: NEKXSR Core / 临界协议：中枢核）是项目与协议族；CBAP 是其 Agent ↔ 设备控制子协议。主仓只放 CBAP / Kernel / 租约 / 安全 / 审计；Cyberdyne / MCP / Mindcraft / Voyager 是四个 Agent 子仓。Minecraft 只是沙盒。**
+> **CPNC（Critical Protocol: NEKXSR Core / 临界协议：中枢核）是一个实验性的、事实优先的控制面协议族，针对验收坍缩（acceptance collapse）；CBAP 是其 Agent ↔ 设备控制子协议。主仓只放 CBAP / Kernel / 租约 / 安全 / 审计；Cyberdyne / MCP / Mindcraft / Voyager 是四个 Agent 子仓。Minecraft 只是沙盒。**
 
 可直接复制到 GitHub 仓库 About 的短描述，另见 [`REPO_DESCRIPTION.md`](REPO_DESCRIPTION.md)。
 
