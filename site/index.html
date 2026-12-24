@@ -9,7 +9,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta property="og:title" content="Critical Protocol: NEKXSR Core · CPNC">
-  <meta property="og:description" content="Agent ↔ physical world: leases, server facts, audit, estop, MCP least privilege, and explicit recovery.">
+  <meta property="og:description" content="CPNC / CBAP: an experimental, fact-grounded control plane for physical-world agents; leases, independent facts, audit, estop, and explicit recovery.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.cyberdyne-bridge.com/">
   <meta property="og:image" content="https://www.cyberdyne-bridge.com/assets/og-cpnc.png">
@@ -68,6 +68,7 @@
       <a href="#protocol-map">Protocol map</a>
       <a href="#os">CPNC OS</a>
       <a href="#agents">Agents</a>
+      <a href="#docs">Documentation</a>
       <button class="theme-toggle" type="button" aria-pressed="false"><span class="tt-sun" aria-hidden="true">☀</span><span class="tt-moon" aria-hidden="true">☾</span></button>
       <label class="lang-wrap"><span class="sr-only">Language</span>
         <select class="lang-select" aria-label="Language">
@@ -264,6 +265,25 @@
       <div class="section-foot"><a class="text-link" href="https://github.com/cyberdyne-bridge/cyberdyne-bridge-agent-physical-protocol/tree/main/agents" target="_blank" rel="noopener">See the four subrepos <span aria-hidden="true">↗</span></a></div>
     </section>
 
+    <section class="section" id="docs">
+      <div class="section-head">
+        <p class="kicker">08 / DOCUMENTATION</p>
+        <div>
+          <h2>Protocol, evaluation,<br>and researcher entry points.</h2>
+          <p class="section-lede">This site is a summary. The repository contains the normative specification, architecture, evaluation protocol, working paper draft, and machine-readable guides for agents and researchers.</p>
+        </div>
+      </div>
+      <div class="cards cards-six">
+        <article class="card card-small card-accent"><span class="card-num">EVALUATION</span><h3>Evaluation protocol</h3><p>Conditions, metrics, false-success definition, fault matrix, statistics, artifact schema, and reporting gates.</p><p><a href="https://github.com/cyberdyne-bridge/cyberdyne-bridge-agent-physical-protocol/blob/main/docs/EVALUATION-PROTOCOL.md" target="_blank" rel="noopener">Read protocol ↗</a></p></article>
+        <article class="card card-small"><span class="card-num">ARCHITECTURE</span><h3>Architecture</h3><p>Control-plane and evidence-plane model, CBAP layers, trust assumptions, and the acceptance predicate.</p><p><a href="https://github.com/cyberdyne-bridge/cyberdyne-bridge-agent-physical-protocol/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">Read architecture ↗</a></p></article>
+        <article class="card card-small"><span class="card-num">PAPER</span><h3>Working paper draft</h3><p>Acceptance collapse, the claim–fact gap, CPNC/CBAP design invariants, evaluation status, and limitations.</p><p><a href="https://github.com/cyberdyne-bridge/cyberdyne-bridge-agent-physical-protocol/blob/main/docs/CPNC-PAPER-DRAFT-2026-11-19.md" target="_blank" rel="noopener">Read draft ↗</a></p></article>
+        <article class="card card-small"><span class="card-num">AGENTS</span><h3>Guide for agents and researchers</h3><p>Repository map, validation commands, contribution invariants, security boundaries, and archive policy.</p><p><a href="https://github.com/cyberdyne-bridge/cyberdyne-bridge-agent-physical-protocol/blob/main/AGENTS.md" target="_blank" rel="noopener">Read AGENTS.md ↗</a></p></article>
+        <article class="card card-small"><span class="card-num">LLMS</span><h3>Machine-readable index</h3><p>A compact documentation index for LLM-based agents and automated research tools.</p><p><a href="https://github.com/cyberdyne-bridge/cyberdyne-bridge-agent-physical-protocol/blob/main/llms.txt" target="_blank" rel="noopener">Open llms.txt ↗</a></p></article>
+        <article class="card card-small"><span class="card-num">CITATION</span><h3>Citation metadata</h3><p>CFF metadata for the reference implementation and the associated working paper draft.</p><p><a href="https://github.com/cyberdyne-bridge/cyberdyne-bridge-agent-physical-protocol/blob/main/CITATION.cff" target="_blank" rel="noopener">Open CITATION.cff ↗</a></p></article>
+      </div>
+      <div class="section-foot"><a class="text-link" href="https://github.com/cyberdyne-bridge/cyberdyne-bridge-agent-physical-protocol/blob/main/docs/README.md" target="_blank" rel="noopener">Open the complete documentation index <span aria-hidden="true">↗</span></a></div>
+    </section>
+
     <section class="cta">
       <div>
         <p class="kicker">DETAILS / SOURCE / EVIDENCE</p>
@@ -274,6 +294,7 @@
         <a class="btn btn-primary" href="https://github.com/cyberdyne-bridge/cyberdyne-bridge-agent-physical-protocol" target="_blank" rel="noopener">Open GitHub <span aria-hidden="true">↗</span></a>
         <a class="btn btn-ghost" href="https://github.com/cyberdyne-bridge/cyberdyne-bridge-agent-physical-protocol/blob/main/README.en.md" target="_blank" rel="noopener">Read README</a>
         <a class="btn btn-ghost" href="https://github.com/cyberdyne-bridge/cyberdyne-bridge-agent-physical-protocol/blob/main/spec/README.md" target="_blank" rel="noopener">Read spec</a>
+        <a class="btn btn-ghost" href="https://github.com/cyberdyne-bridge/cyberdyne-bridge-agent-physical-protocol/blob/main/docs/EVALUATION-PROTOCOL.md" target="_blank" rel="noopener">Evaluation</a>
         <a class="btn btn-ghost" href="https://github.com/cyberdyne-bridge/cyberdyne-bridge-agent-physical-protocol/blob/main/docs/START-10MIN.md" target="_blank" rel="noopener">Quick validation</a>
       </div>
     </section>
@@ -290,6 +311,7 @@
       <a href="./legal-en.html">Legal</a>
       <a href="./zh.html" hreflang="zh-CN">中文</a>
       <a href="https://github.com/cyberdyne-bridge/cyberdyne-bridge-agent-physical-protocol/blob/main/THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener">Third-party notices</a>
+      <a href="https://github.com/cyberdyne-bridge/cyberdyne-bridge-agent-physical-protocol/blob/main/docs/README.md" target="_blank" rel="noopener">Docs</a>
       <a href="https://github.com/cyberdyne-bridge/cyberdyne-bridge-agent-physical-protocol/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
     </div>
   </footer>
