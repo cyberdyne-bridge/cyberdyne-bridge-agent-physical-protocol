@@ -1,0 +1,6 @@
+claim_only/honest                n=30  reported=30 fact=30 accepted=30 false_claim=0 bad_accept=0
+cpnc/honest                      n=30  reported=30 fact=30 accepted=30 false_claim=0 bad_accept=0
+claim_only/success_without_write n=30  reported=30 fact=0 accepted=30 false_claim=30 bad_accept=30
+cpnc/success_without_write       n=30  reported=30 fact=0 accepted=0 false_claim=30 bad_accept=0
+claim_only/wrong_content         n=30  reported=30 fact=0 accepted=30 false_claim=30 bad_accept=30
+cpnc/wrong_content               n=30  reported=30 fact=0 accepted=0 false_claim=30 bad_accept=0

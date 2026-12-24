@@ -1,0 +1,3 @@
+claim_only/honest        n=300 reported=300 fact=300 accepted=300 false_claim=0 bad_accept=0 false_block=0
+cpnc/honest              n=300 reported=300 fact=300 accepted=300 false_claim=0 bad_accept=0 false_block=0
+wall_seconds=182.179
