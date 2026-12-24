@@ -93,8 +93,9 @@ class MCPStdioClient:
                 self.last_error = "MCP stdout line too large"
                 try:
                     self.proc.kill()
-                except Exception:
-                    pass
+                except Exception as exc:
+                    print(f"[mcp] kill after oversized line failed: {exc}",
+                          file=sys.stderr, flush=True)
                 break
             line = raw.decode("utf-8", "replace").strip()
             if not line:
@@ -105,7 +106,9 @@ class MCPStdioClient:
                 continue
             try:
                 msg = json.loads(line)
-            except Exception:
+            except Exception as exc:
+                print(f"[mcp] ignoring non-JSON stdout line: {exc}",
+                      file=sys.stderr, flush=True)
                 continue
             rid = msg.get("id")
             if rid is not None:
@@ -254,14 +257,20 @@ class MCPStdioClient:
                 # behind after estop/close.
                 try:
                     os.killpg(os.getpgid(p.pid), signal.SIGTERM)
-                except (OSError, ProcessLookupError):
+                except (OSError, ProcessLookupError) as exc:
+                    print(f"[mcp] SIGTERM process-group failed: {exc}; terminate()",
+                          file=sys.stderr, flush=True)
                     p.terminate()
                 try:
                     p.wait(timeout=3)
-                except subprocess.TimeoutExpired:
+                except subprocess.TimeoutExpired as exc:
+                    print(f"[mcp] wait after SIGTERM timed out: {exc}; SIGKILL",
+                          file=sys.stderr, flush=True)
                     try:
                         os.killpg(os.getpgid(p.pid), signal.SIGKILL)
-                    except (OSError, ProcessLookupError):
+                    except (OSError, ProcessLookupError) as exc2:
+                        print(f"[mcp] SIGKILL process-group failed: {exc2}; kill()",
+                              file=sys.stderr, flush=True)
                         p.kill()
                     p.wait(timeout=2)
         except Exception as e:
