@@ -8,6 +8,11 @@ evaluation records, implementation notes, and archived historical research.
 | Document | Purpose |
 |---|---|
 | [`../NAMING.md`](../NAMING.md) | Naming hierarchy and conceptual terminology (CPNC, CBAP, acceptance collapse) |
+| [`ARCHITECTURE.md`](ARCHITECTURE.md) | Architecture, evidence flow, figures |
+| [`../AGENTS.md`](../AGENTS.md) | Guide for automated agents and researchers |
+| [`../llms.txt`](../llms.txt) | Machine-readable documentation index |
+| [`../CITATION.cff`](../CITATION.cff) | Citation metadata |
+| [`figures/README.md`](figures/README.md) | Current protocol figures and regeneration commands |
 | [`../spec/README.md`](../spec/README.md) | Specification entry point |
 | [`../spec/cbap-v1.md`](../spec/cbap-v1.md) | CBAP v1 Agent–device control subprotocol |
 | [`../spec/conformance-v1.md`](../spec/conformance-v1.md) | Conformance contract |

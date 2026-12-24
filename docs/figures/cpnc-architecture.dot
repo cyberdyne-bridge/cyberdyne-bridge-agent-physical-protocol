@@ -1,0 +1,48 @@
+digraph CPNC_Architecture {
+  graph [rankdir=LR, bgcolor="#FFFFFF", pad="0.25", nodesep="0.38", ranksep="0.48",
+         fontname="Noto Sans CJK SC", fontsize="18", labelloc="t",
+         label=<<b>CPNC / CBAP control plane</b><br/><font point-size="12" color="#475569">Authority and evidence are separate from the agent's internal model</font>>];
+  node [shape=box, style="rounded,filled", fontname="Noto Sans CJK SC", fontsize="11",
+        color="#94A3B8", fillcolor="#F8FAFC", penwidth="1.1", margin="0.12,0.07"];
+  edge [fontname="Noto Sans CJK SC", fontsize="9", color="#475569", arrowsize="0.6", penwidth="1.1"];
+
+  subgraph cluster_agent {
+    label=<<b>Agent domain</b><br/><font point-size="10" color="#64748B">untrusted · replaceable</font>>;
+    color="#93C5FD"; style="rounded,filled"; fillcolor="#EFF6FF";
+    agent [label="Agent / planner\nLLM · JEPA · rules", fillcolor="#DBEAFE"];
+  }
+
+  subgraph cluster_core {
+    label=<<b>CPNC Kernel</b><br/><font point-size="10" color="#64748B">trusted control plane</font>>;
+    color="#F59E0B"; style="rounded,filled"; fillcolor="#FFFBEB";
+    cbapu [label="CBAP-U\nintent / action", fillcolor="#FEF3C7"];
+    kernel [label="Kernel\ncapability · lease · fencing\napproval · estop · audit", fillcolor="#FDE68A"];
+    cbapd [label="CBAP-D\ndevice ABI", fillcolor="#FEF3C7"];
+    policy [label="Policy\ncapabilities / approvals", shape=note, fillcolor="#F1F5F9"];
+    audit [label="Audit\nhash-chained JSONL", shape=note, fillcolor="#F1F5F9"];
+    console [label="Operator console\nstatus · estop (no resume)", shape=note, fillcolor="#F1F5F9"];
+  }
+
+  subgraph cluster_device {
+    label=<<b>Device domain</b><br/><font point-size="10" color="#64748B">facts come from here</font>>;
+    color="#86EFAC"; style="rounded,filled"; fillcolor="#F0FDF4";
+    driver [label="Driver / adapter\nMinecraft · MCP · simulator", fillcolor="#DCFCE7"];
+    device [label="Device / server\nstate · inventory · goals", fillcolor="#BBF7D0"];
+    facts [label="Independent facts f", shape=ellipse, fillcolor="#FBCFE8"];
+    accept [label="Acceptance Acc(T, f)\nnot result.ok / latent", fillcolor="#F9A8D4"];
+  }
+
+  agent -> cbapu [label="propose"];
+  cbapu -> kernel;
+  policy -> kernel [style=dashed, label="enforce"];
+  console -> kernel [style=dotted, label="stop / inspect"];
+  kernel -> audit [style=dotted];
+  kernel -> cbapd;
+  cbapd -> driver [label="dispatch"];
+  driver -> device [label="act"];
+  device -> facts [label="observe"];
+  facts -> accept;
+  accept -> kernel [color="#DB2777", style=bold, label="verify"];
+  accept -> agent [style=dashed, color="#7C3AED", label="accept / reject"];
+  kernel -> agent [style=dashed, label="result + facts"];
+}

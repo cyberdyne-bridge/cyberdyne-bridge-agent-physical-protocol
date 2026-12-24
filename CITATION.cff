@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this repository or its protocol design, cite the repository and the associated working paper draft."
+title: "Critical Protocol: NEKXSR Core (CPNC) — fact-grounded control plane for physical-world agents"
+type: software
+authors:
+  - name: "CPNC Contributors"
+repository-code: "https://github.com/cyberdyne-bridge/cyberdyne-bridge-agent-physical-protocol"
+url: "https://www.cyberdyne-bridge.com/"
+license: MIT
+version: "1.7.6"
+abstract: >-
+  CPNC is an experimental, fact-grounded control-plane protocol family for
+  agents acting in the physical world. CBAP is its Agent–device control
+  subprotocol (v1). The protocol separates agent cognition from device
+  authority and accepts outcomes only from independent device/server facts.
+keywords:
+  - agent protocols
+  - physical-world agents
+  - control plane
+  - acceptance collapse
+  - capabilities
+  - leases
+  - fencing
+  - auditability
+  - agent safety
+references:
+  - type: article
+    title: "Fact-Grounded Control: A Protocol for Embodied Agents in the Physical World (working draft)"
+    authors:
+      - name: "CPNC Contributors"
+    note: "Working paper draft; see docs/CPNC-PAPER-DRAFT-2026-11-19.md"

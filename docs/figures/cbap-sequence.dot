@@ -1,0 +1,21 @@
+digraph CBAP_Sequence {
+  graph [rankdir=TB, bgcolor="#FFFFFF", pad="0.25", nodesep="0.4", ranksep="0.3",
+         fontname="Noto Sans CJK SC", fontsize="18", labelloc="t",
+         label=<<b>One fact-grounded action</b><br/><font point-size="12" color="#475569">The kernel authorizes execution and accepts only independent evidence</font>>];
+  node [shape=box, style="rounded,filled", fontname="Noto Sans CJK SC", fontsize="11",
+        color="#94A3B8", fillcolor="#F8FAFC", penwidth="1.1", margin="0.12,0.07"];
+  edge [fontname="Noto Sans CJK SC", fontsize="9", color="#475569", arrowsize="0.6", penwidth="1.1"];
+
+  a [label="Agent\nproposes action + idempotency key", fillcolor="#DBEAFE"];
+  b [label="Kernel\ncheck capability · policy · lease · fencing", fillcolor="#FDE68A"];
+  c [label="Driver / Device\nexecute action", fillcolor="#DCFCE7"];
+  d [label="Device / Server\nreturn independent facts", fillcolor="#BBF7D0"];
+  e [label="Kernel\nAccept(T, facts) · audit", fillcolor="#F9A8D4"];
+  f [label="Agent\nreceive verified result", fillcolor="#E9D5FF", shape=ellipse];
+  a -> b [label="1. write"];
+  b -> c [label="2. dispatch"];
+  c -> d [label="3. act"];
+  d -> e [label="4. facts"];
+  e -> f [label="5. accept / reject"];
+  e -> e [label="audit", style=dotted];
+}

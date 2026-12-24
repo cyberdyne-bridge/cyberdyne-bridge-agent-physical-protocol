@@ -1,0 +1,55 @@
+# Critical Protocol: NEKXSR Core (CPNC)
+
+> CPNC is an experimental, fact-grounded control-plane protocol family for
+> physical-world agents. CBAP is its Agent–device control subprotocol (v1).
+> The research problem is acceptance collapse: an acceptance predicate that
+> trusts only agent claims admits a degenerate constant-success solution.
+> CPNC is an experimental protocol approach to that problem, not the problem
+> itself. Minecraft is used as a reproducible sandbox.
+
+## Core documentation
+
+- [README (Chinese)](README.md): overview, architecture, evaluation, limitations.
+- [README (English)](README.en.md): English overview.
+- [NAMING](NAMING.md): naming hierarchy and canonical terminology.
+- [Architecture](docs/ARCHITECTURE.md): control plane, evidence flow, and figures.
+- [Specification](spec/README.md): CBAP v1 specification entry point.
+- [CBAP v1](spec/cbap-v1.md): Agent–device control subprotocol.
+- [Documentation index](docs/README.md): full categorized index.
+- [Agent and researcher guide](AGENTS.md): contributor invariants and commands.
+
+## Security and evidence
+
+- [Security hardening](docs/SECURITY-HARDENING.md): controls and residual risk.
+- [Trust boundary](docs/M1-Trust-Boundary.md): isolation, audit anchors, recovery.
+- [Enterprise code review](docs/ENTERPRISE-CODE-REVIEW-2026-11-19.md): review evidence and limitations.
+- [Security policy](SECURITY.md): disclosure policy.
+- [Legal handbook](LEGAL/en/LEGAL-HANDBOOK.md): terms, acceptable use, privacy.
+
+## Research and evaluation
+
+- [Working paper draft](docs/CPNC-PAPER-DRAFT-2026-11-19.md): acceptance collapse, CPNC, JEPA relation.
+- [CPNC/JEPA/INTACT overview](docs/CPNC-JEPA-INTACT-OVERVIEW.svg): relationship between representations and control authority.
+- [Randomized acceptance](docs/NATIVE-RANDOM-ACCEPTANCE-2026-11-19.md): server-inventory verified stone pickaxe run.
+- [MCP upstream status](docs/MCP-UPSTREAM-STATUS.md): upstream status and local mitigation.
+
+## Figures
+
+- [CPNC architecture](docs/figures/cpnc-architecture.svg)
+- [One fact-grounded action](docs/figures/cbap-sequence.svg)
+
+## Repository map
+
+- `kernel/`: CBAP Kernel, leases, security, audit, facts.
+- `spec/`: CBAP v1, contracts, schemas, examples.
+- `drivers/`: device drivers and adapters.
+- `agents/`: agent adapter subrepositories.
+- `tests/`: conformance, security, MCP, native, body, JS tests.
+- `tools/`: conformance, fault injection, scanning, acceptance tools.
+- `archive/`: historical research notes, not current specification.
+
+## Citation and license
+
+- [Citation metadata](CITATION.cff)
+- [License](LICENSE): MIT; third-party components retain their own licenses.
+- Repository: https://github.com/cyberdyne-bridge/cyberdyne-bridge-agent-physical-protocol

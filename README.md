@@ -63,6 +63,16 @@ Agent 可以替换；
 
 ## 3. 架构
 
+![CPNC 架构：Agent、CBAP-U、Kernel、CBAP-D、Driver 与独立事实](docs/figures/cpnc-architecture.png)
+
+*图 1：控制面与证据面。Kernel 持有执行权威；验收读取独立设备/服务端事实。*
+
+![一次事实优先动作的时序](docs/figures/cbap-sequence.png)
+
+*图 2：动作授权、设备执行、事实回流与验收。*
+
+更多说明见 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)。给自动化 Agent 与研究者的阅读指南见 [`AGENTS.md`](AGENTS.md)、机读索引 [`llms.txt`](llms.txt)、引用信息 [`CITATION.cff`](CITATION.cff)。
+
 ```text
           ┌──────────────────────────────────────────────┐
           │                   Agent                      │

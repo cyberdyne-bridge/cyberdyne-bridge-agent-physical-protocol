@@ -144,8 +144,8 @@
           <p class="section-lede">CBAP-U faces agents; CBAP-D faces devices; the Kernel owns leases, safety, cancellation, and audit. The canonical diagram is in the repository.</p>
         </div>
       </div>
-      <img class="arch-image" src="./assets/cbap-structure-en.svg" alt="CPNC / CBAP architecture: agents, CBAP-U, Kernel, CBAP-D, drivers, bodies, and server facts">
-      <p class="arch-image-note">Solid cyan = control / facts flow; gold dashed = legacy or partial path. The Kernel controls access and evidence; it does not plan or execute the agent's strategy.</p>
+      <img class="arch-image" src="./assets/cpnc-architecture.png" alt="CPNC / CBAP control plane: agents propose actions; the kernel authorizes execution and accepts independent device/server facts">
+      <p class="arch-image-note">The kernel enforces capability, lease, fencing, approval, estop, and audit boundaries. Agent domains propose actions; independent device/server facts determine acceptance.</p>
     </section>
 
     <section class="section" id="principles">

@@ -82,6 +82,16 @@ Acceptance criteria must be independent of the agent.
 
 ## 3. Architecture
 
+![CPNC architecture: Agent, CBAP-U, Kernel, CBAP-D, Driver, and independent facts](docs/figures/cpnc-architecture.png)
+
+*Figure 1. Control plane and evidence plane. The kernel holds execution authority; acceptance reads independent device/server facts.*
+
+![One fact-grounded action](docs/figures/cbap-sequence.png)
+
+*Figure 2. Authorization, device execution, fact return, and acceptance.*
+
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). For automated agents and researchers, see [`AGENTS.md`](AGENTS.md), [`llms.txt`](llms.txt), and [`CITATION.cff`](CITATION.cff).
+
 ```text
           ┌──────────────────────────────────────────────┐
           │                   Agent                      │
