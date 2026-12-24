@@ -483,3 +483,13 @@ html[dir="rtl"] .lm-boot-inner { text-align: right; }
 @media print {
   .cpnc-watermark { display: none; }
 }
+
+/* Keep the language switch visible at narrow widths. */
+@media (max-width: 760px) {
+  .site-nav a.lang-switch {
+    display: inline-flex;
+    align-items: center;
+    padding: .3rem .55rem;
+    border: 1px solid rgba(255,255,255,.3);
+  }
+}
