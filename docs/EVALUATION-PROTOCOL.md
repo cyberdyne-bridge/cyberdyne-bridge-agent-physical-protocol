@@ -255,7 +255,7 @@ experiments**.
 ### Implemented and repeatable locally
 
 ```text
-CBAP conformance: 129/129
+CBAP conformance: 132/132
 CBAP/CPNC unit and integration tests: 139/139
 MCP tests: 27/27
 Native tests: 7/7

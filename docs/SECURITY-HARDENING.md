@@ -270,7 +270,7 @@ no ML/anomaly service; these are deterministic fail-closed rules.
 ## Verification
 
 ```text
-CBAP conformance: 129/129
+CBAP conformance: 132/132
 security tests:   14
 MCP device tests: 14
 console tests:    5

@@ -1,8 +1,8 @@
 # 10 分钟跑通 CBAP
 
-**实测范围：** 干净 clone → 129/129 conformance → host allowlist 文件写入
+**实测范围：** 干净 clone → 132/132 conformance → host allowlist 文件写入
 **实测主机：** Linux / Python 3.13 / 无 Minecraft / 无 Node / 无 LLM / 无 root
-**实测耗时：** clone 7s + conformance 118s + host demo <2s
+**实测耗时：** clone 7s + conformance 120s + host demo <2s
 **10 分钟预算：** 约 2.5 分钟执行，其余时间用来看架构和安全边界。
 
 > 这条 10 分钟路径只验证 **协议 + Kernel + host allowlist**。
@@ -37,7 +37,7 @@ git clone --depth 1 \
 cd cyberdyne-bridge-agent-physical-protocol
 ```
 
-## 2. 跑 129 条 conformance（约 2 分钟）
+## 2. 跑 132 条 conformance（约 2 分钟）
 
 ```bash
 python3 tools/cbap_conformance.py --target fake
@@ -46,9 +46,9 @@ python3 tools/cbap_conformance.py --target fake
 期望结尾：
 
 ```text
-Ran 129 tests
+Ran 132 tests
 OK
-CBAP v1 conformance · target=fake · cases=129
+CBAP v1 conformance · target=fake · cases=132
 ```
 
 这一步不需要 Minecraft，也不需要任何外部依赖。
@@ -149,7 +149,7 @@ pgrep -af cbap_host_bridge
 
 ```text
 [ ] clean clone 成功
-[ ] conformance 129/129
+[ ] conformance 132/132
 [ ] host://fs 写入成功
 [ ] sha256 返回
 [ ] stat 返回 true

@@ -1,5 +1,7 @@
 > 术语说明：历史文档沿用 “code audit / 代码审计”；现行概念框架称其为**验收坍缩（acceptance collapse）**相关审查。证据与结论不变。
 
+> 历史记录说明：本文保留 2026-10-26 审计当时的测试基线（129/129）；当前 CBAP conformance runner 为 132/132（2026-12-25 核实）。
+
 # Critical Protocol: NEKXSR Core (CPNC) 代码审计
 
 - 日期：2026-10-26
